@@ -39,6 +39,7 @@ const footerLinks = [
         label: "RME Terdaftar Kemkes",
       },
       { href: "/kebijakan-privasi", label: "Kebijakan Privasi" },
+      { href: "/syarat-ketentuan", label: "Syarat dan Ketentuan" },
     ],
   },
 ]

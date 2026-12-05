@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import Image from "next/image"
-
-import Footer from "@/components/footer-2"
+import {
+  ContactEmail,
+  LegalPage,
+  type LegalSection,
+} from "@/components/legal-page"
 
 export const metadata: Metadata = {
   title: "Kebijakan Privasi | Enola",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 // Perbarui tanggal ini setiap kali isi kebijakan berubah.
 const BERLAKU_SEJAK = "5 Desember 2026"
 
-const sections: { title: string; body: React.ReactNode }[] = [
+const sections: LegalSection[] = [
   {
     title: "1. Siapa kami",
     body: (
@@ -113,11 +114,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
     body: (
       <p>
         CV Enola Group, Jalan Cirebon Nomor 054, Taman Asri, Baradatu, Way
-        Kanan, Lampung 34761. Email:{" "}
-        <a href="mailto:support@enola.id" className="text-primary underline">
-          support@enola.id
-        </a>
-        .
+        Kanan, Lampung 34761. Email: <ContactEmail />.
       </p>
     ),
   },
@@ -125,38 +122,10 @@ const sections: { title: string; body: React.ReactNode }[] = [
 
 export default function KebijakanPrivasiPage() {
   return (
-    <>
-      <header className="mx-auto max-w-3xl px-6 pt-10">
-        <Link href="/" aria-label="kembali ke beranda">
-          <Image
-            src="/img/enola-dark.svg"
-            alt="Enola"
-            width={300}
-            height={300}
-            className="h-8 w-auto dark:brightness-0 dark:invert"
-          />
-        </Link>
-      </header>
-
-      <main className="mx-auto max-w-3xl px-6 pt-16">
-        <h1 className="text-3xl font-bold md:text-4xl">Kebijakan Privasi</h1>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Berlaku sejak {BERLAKU_SEJAK}
-        </p>
-
-        <div className="mt-12 space-y-10 leading-relaxed text-muted-foreground">
-          {sections.map((s) => (
-            <section key={s.title}>
-              <h2 className="mb-3 text-lg font-medium text-foreground">
-                {s.title}
-              </h2>
-              {s.body}
-            </section>
-          ))}
-        </div>
-      </main>
-
-      <Footer />
-    </>
+    <LegalPage
+      title="Kebijakan Privasi"
+      effectiveSince={BERLAKU_SEJAK}
+      sections={sections}
+    />
   )
 }

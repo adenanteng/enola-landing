@@ -2,6 +2,8 @@ import { Fragment } from "react"
 import Link from "next/link"
 import Image from "next/image"
 
+import SystemStatusLink from "@/components/system-status"
+
 const footerLinks = [
   {
     name: "Produk",
@@ -148,13 +150,17 @@ export default function Footer() {
             </div>
           ))}
         </div>
-        <div className="mt-24 grid gap-x-3 gap-y-6 border-t pt-6 sm:grid-cols-2">
-          <span className="block text-sm text-muted-foreground">
-            &copy; 2026 {company.legalName}. All rights reserved.
-          </span>
-          <span className="block text-sm text-muted-foreground sm:text-right">
-            Enola adalah merek milik {company.legalName}.
-          </span>
+
+        <div>
+          <SystemStatusLink className="mt-24 mb-6" />
+          <div className="grid gap-x-3 gap-y-6 border-t pt-6 sm:grid-cols-2">
+            <span className="block text-sm text-muted-foreground">
+              &copy; 2026 {company.legalName}. All rights reserved.
+            </span>
+            <span className="block text-sm text-muted-foreground sm:text-right">
+              Enola adalah merek milik {company.legalName}.
+            </span>
+          </div>
         </div>
       </div>
     </footer>

@@ -14,17 +14,17 @@ const footerLinks = [
         href: "https://casemixpintar.id",
         label: "Casemix Pintar",
       },
-      { href: "#product", label: "Semua Produk" },
+      { href: "/#product", label: "Semua Produk" },
       // { href: "#faq", label: "FAQ" },
     ],
   },
   {
     name: "Kontak",
     links: [
-      { href: "#contact", label: "Hubungi Kami" },
+      { href: "/#contact", label: "Hubungi Kami" },
       { href: "https://wa.me/6281278704532", label: "WhatsApp" },
       { href: "mailto:support@enola.id", label: "Email" },
-      // { href: "#product", label: "Lihat Produk" },
+      // { href: "/#product", label: "Lihat Produk" },
     ],
   },
   {
@@ -38,7 +38,7 @@ const footerLinks = [
         href: "https://satusehat.kemkes.go.id/platform/system-rme-list/1047",
         label: "RME Terdaftar Kemkes",
       },
-      // { href: "#", label: "Kebijakan Privasi" },
+      { href: "/kebijakan-privasi", label: "Kebijakan Privasi" },
     ],
   },
 ]

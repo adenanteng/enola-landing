@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import Link from "next/link"
 import Image from "next/image"
 
@@ -42,6 +43,20 @@ const footerLinks = [
   },
 ]
 
+// Identitas badan usaha sesuai NIB; juga dicocokkan Meta saat verifikasi bisnis.
+const company = {
+  legalName: "CV Enola Group",
+  // Satu elemen = satu baris tampilan.
+  address: [
+    "Jalan Cirebon Nomor 054, Taman Asri,",
+    "Baradatu, Way Kanan,",
+    "Lampung 34761",
+  ],
+  phone: "0851-5687-5180",
+  phoneHref: "tel:+6285156875180",
+  email: "support@enola.id",
+}
+
 export default function Footer() {
   return (
     <footer>
@@ -85,6 +100,33 @@ export default function Footer() {
                 />
               </Link>
             </div>
+
+            <address className="mt-8 max-w-sm space-y-2 text-sm text-muted-foreground not-italic">
+              <p className="text-foreground">{company.legalName}</p>
+              <p>
+                {company.address.map((line, i) => (
+                  <Fragment key={line}>
+                    {i > 0 && <br />}
+                    {line}
+                  </Fragment>
+                ))}
+              </p>
+              <p>
+                Telepon:{" "}
+                <a href={company.phoneHref} className="hover:text-primary">
+                  {company.phone}
+                </a>
+              </p>
+              <p>
+                Email:{" "}
+                <a
+                  href={`mailto:${company.email}`}
+                  className="hover:text-primary"
+                >
+                  {company.email}
+                </a>
+              </p>
+            </address>
           </div>
 
           {footerLinks.map((linksGroup, index) => (
@@ -107,7 +149,10 @@ export default function Footer() {
         </div>
         <div className="mt-24 grid gap-x-3 gap-y-6 border-t pt-6 sm:grid-cols-2">
           <span className="block text-sm text-muted-foreground">
-            &copy; 2026 Enola. All rights reserved.
+            &copy; 2026 {company.legalName}. All rights reserved.
+          </span>
+          <span className="block text-sm text-muted-foreground sm:text-right">
+            Enola adalah merek milik {company.legalName}.
           </span>
         </div>
       </div>

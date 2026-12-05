@@ -37,8 +37,8 @@ const contactChannels = [
   {
     icon: IconPhone,
     label: "WhatsApp",
-    value: "0812-7870-4532",
-    href: "https://wa.me/6281278704532",
+    value: "0851-5687-5180",
+    href: "https://wa.me/6285156875180",
     external: true,
   },
   {

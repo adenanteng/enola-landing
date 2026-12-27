@@ -57,6 +57,12 @@ const logos = [
     w: 395,
     h: 385,
   },
+  {
+    name: "RS Ar-Rahmah Medika",
+    src: "/img/client/RSAM_AR_RAHMAH_LOGO.png",
+    w: 607,
+    h: 595,
+  },
 ]
 
 function Logos() {

@@ -9,7 +9,7 @@ const footerLinks = [
     name: "Produk",
     links: [
       {
-        href: "#",
+        href: "https://clinica.enola.id",
         label: "Enola Clinica",
       },
       {
